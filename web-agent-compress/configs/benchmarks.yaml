@@ -1,0 +1,95 @@
+# 벤치마크 정의. 실행 코드는 여기의 id로만 벤치마크를 참조한다.
+# 값을 바꾸면 이전 결과와 비교할 수 없으므로, 바꾸기 전에 사용자에게 확인한다.
+
+common:
+  harness: browsergym+agentlab
+  viewport: {width: 1280, height: 720}   # 모든 방법 동일. 바꾸면 전체 재실행
+  observation:
+    axtree: true
+    screenshot: true
+    extra_element_properties: true   # bid별 bbox, visibility. 모달리티 라우팅과 span table에 필요
+    som: false                        # set-of-marks 오버레이. screenshot_only 베이스라인에서만 true
+    html: false                       # HTML 축소 비교(NEC 설정)를 할 때만 true
+    axtree_scope: full_page           # viewport 밖 element도 포함 (클릭 시 Playwright가 자동 스크롤)
+    # [BrowserGym 0.14.2 / AgentLab 0.4.2 설치 소스에서 확인, 2026-12-02]
+    #  - 수집: browsergym/core/observation.py extract_merged_axtree()가 CDP Accessibility.getFullAXTree를
+    #    프레임별로 호출해 합친다 → axtree_object는 기본으로 전체 페이지(viewport 밖 포함)다.
+    #  - 직렬화: browsergym/utils/obs.py flatten_axtree_to_str(filter_visible_only=False)가 기본이고,
+    #    AgentLab dynamic_prompting.ObsFlags.filter_visible_elements_only=False, generic_agent/agent_configs.py의
+    #    고정 설정도 모두 False → 프롬프트에 들어가는 AXTree 텍스트도 기본은 전체 페이지다.
+    #  - visibility 값: frame_mark_elements.js의 IntersectionObserver(root=viewport) intersectionRatio(0~1).
+    #    즉 "viewport와 겹치는 비율"이지 CSS 가시성이 아니다. filter_visible_only를 켜면 bid가 있고
+    #    visibility < 0.5인 노드를 거른다. VIEWPORT/ABOVE/BELOW 구분은 이 값과 bbox(extra_element_properties)로 한다.
+    #  - 클릭: action/functions.py click()은 Playwright locator.click(timeout=500)을 쓰며, Playwright가 액션 전
+    #    scrollIntoViewIfNeeded를 한다. viewport 밖 bid도 클릭 가능.
+    axtree_sections: [VIEWPORT, ABOVE, BELOW, HIDDEN]
+    collect_computed_style: true      # color, background-color, text-decoration, border를 bid별로 수집 (JS 주입)
+    # 참고: BrowserGym 기본 extract_dom_snapshot()은 computed_styles=[]로 호출해 스타일을 수집하지 않는다.
+    #  CDP DOMSnapshot.captureSnapshot의 computedStyles whitelist로도 얻을 수 있으나, 승인된 방식은 JS 주입이다.
+    #  수집 비용은 protocol.latency.include_compression_cost에 따라 스텝 지연에 포함한다.
+  action_space: bid                   # element ID 기반 액션. 좌표 액션은 쓰지 않는다
+  multiaction: false
+  save_observations: true             # 리플레이 하네스용. 스텝별 axtree_object, extra_element_properties, screenshot 저장
+
+benchmarks:
+
+  workarena_l1:
+    role: main_online
+    agentlab_name: workarena_l1       # BrowserGym DEFAULT_BENCHMARKS 키
+    tasks: 33
+    seeds_per_task: 10                # BrowserGym 기본 n_repeats=10, meta_seed=42
+    episodes: 330
+    max_steps: 15                     # BrowserGym 기본값
+    max_prompt_tokens: 40000          # FocusAgent 설정과 동일. 초과 시 현재 관찰 하단부터 자름(GenericAgent-BT 방식)
+    instance: "HF 데이터셋 ServiceNow/WorkArena-Instances 접근 승인 필요 (평가 전용)"
+    parallel: true                    # 인스턴스 기반이라 병렬 실행 가능
+    compare_with: [FocusAgent, NEC_observation_reduction]
+
+  workarena_l1_pilot:
+    base: workarena_l1
+    role: pilot
+    seeds_per_task: 1
+    episodes: 33
+    purpose: "파이프라인 점검, 모델 파일럿(8B vs 32B 결정), 새 베이스라인 첫 실행"
+
+  webchorearena_memory:
+    role: memory_stress
+    source: "https://github.com/WebChoreArena/WebChoreArena (BrowserGym/config_files)"
+    environment: "WebArena docker: shopping, shopping_admin, reddit, gitlab"
+    total_tasks: 532                  # shopping 117, shopping_admin 132, reddit 91, gitlab 127, cross-site 65
+    subset:
+      type_main: [Long-Term Memory, Massive Memory]   # TODO: config_files의 실제 type_main 철자 확인
+      official_small_set: small_set_ids.txt           # 공식 small set. 비용이 크면 이것부터
+      required_obs: [any, text]                       # image 전용 태스크 포함 여부는 TASKS T10에서 결정
+    max_steps: TODO                   # 공식 BrowserGym 설정을 따른다. 추측 금지
+    reset_policy: "사이트별 평가 후 환경 리셋, cross-site 태스크는 리셋 후 마지막에 실행"
+    parallel: false                   # 단일 WebArena 인스턴스
+    metric_extra: retention_vs_full   # 소형 모델은 성공률이 낮으므로 full_context 성공 태스크 기준 유지율도 보고
+
+  webarena_test:
+    role: standard_optional
+    agentlab_name: webarena           # TODO: FocusAgent의 381개 test split을 만드는 방법 확인
+    episodes: 381
+    seeds: 1
+    max_steps: 30                     # BrowserGym 기본값
+    max_prompt_tokens: 40000
+    cheaper_alternative: webarena_lite   # BrowserGym DEFAULT_BENCHMARKS에 존재
+    parallel: false                   # AgentLab은 다중 인스턴스 평가 미지원, 평가 전 자동 리셋 약 5분
+    notes: "일부 평가(llm_fuzzy_match)가 OpenAI API를 호출하므로 비용 발생"
+    compare_with: [FocusAgent]
+
+  mm_mind2web:
+    role: offline_fast_iteration
+    hf_id: osunlp/Multimodal-Mind2Web
+    splits:
+      test_task: {actions: 1339, tasks: 177}
+      test_website: {actions: 1019, tasks: 142}
+      test_domain: {actions: 4060, tasks: 694}
+    dev_subset: {split: test_task, n_tasks: 50, sample_seed: 0}
+    observation: [raw_html, screenshot]   # 스텝별 HTML과 스크린샷 쌍
+    metrics: [element_acc, op_f1, step_sr]
+    uses:
+      - "연속 스텝 DOM 변화량 분포 분석 (같은 task의 action 순서대로)"
+      - "리플레이 기반 빠른 비교"
+      - "GUI-KV, GUIPruner, Prune4Web와의 오프라인 비교"
+    license_note: "openrail, 연구 목적 한정"

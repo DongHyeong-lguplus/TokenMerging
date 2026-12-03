@@ -1,0 +1,455 @@
+[
+ {
+  "image": "form_0.png",
+  "page_type": "form",
+  "action_uid": "c70a5d9b-8777-4ff7-a17d-1f76012e14ba",
+  "website": "budget",
+  "task": "Rent a truck with the lowest rent with two dozen furniture pads for 100 miles at zip 08817 on April 12 at 2:30 pm rented truck is to be returned to the exact location and date, and the pickup and drop off will be at the nearest location.",
+  "grid_hw": [
+   22,
+   40
+  ],
+  "counts": {
+   "always_keep": 25,
+   "visual_mismatch": 122,
+   "visual_signal": 327,
+   "representative": 8,
+   "overlap": 334,
+   "text_not_in_dom": 0,
+   "background": 0,
+   "other": 64
+  },
+  "n_dom_lines": 29,
+  "dom_lines_head": [
+   "[19645] <div> Menu",
+   "[19446] <img alt=\"Budget Truck Rental\" title=\"Budget Truck Rental\"> Budget Truck Rental",
+   "[19690] <input placeholder=\"Search\" type=\"text\"> ",
+   "[19737] <a> Existing Reservations",
+   "[19742] <a> Moving Trucks & Accessories",
+   "[19747] <a> Locations",
+   "[19752] <a> Deals",
+   "[19757] <a> Moving Resources",
+   "[19762] <a> Commercial Truck Rental",
+   "[19800] <div> Apply 20DIS Coupon Code",
+   "[19898] <label> Where do you want to pick up your truck?",
+   "[19433] <input placeholder=\"US City,State or Zip Code\" type=\"text\"> ",
+   "[19914] <label> When do you want to pick up your truck?",
+   "[19449] <input placeholder=\"mm/dd/yyyy\" type=\"text\"> ",
+   "[19950] <label> What time do you want to pick up your truck?",
+   "[19955] <select> Select Pick-up Time 06:00 AM 06:30 AM 07:00 AM 07:30 AM 08:00 AM 08:30 AM 09:00 AM 09:30 AM 10:00 AM 10:30 AM 11:00 AM 11:30 AM 12:00 PM 12:30 PM 01:0…",
+   "[20041] <label> Will you return the truck to a different location",
+   "[20046] <input value=\"OW\" type=\"radio\"> ",
+   "[20048] <span> Yes",
+   "[20051] <input value=\"LO\" type=\"radio\"> ",
+   "[20053] <span> No",
+   "[20082] <label> Where do you want to return your truck",
+   "[20087] <input placeholder=\"US City,State or Zip Code\" type=\"text\"> ",
+   "[20109] <label title=\"flexible Dates\"> Flexible Dates",
+   "[19452] <button type=\"button\"> "
+  ],
+  "dropped_owners": [
+   {
+    "bid": "19800",
+    "tag": "div",
+    "cells": 307,
+    "text": "Apply 20DIS Coupon Code"
+   },
+   {
+    "bid": "19645",
+    "tag": "div",
+    "cells": 27,
+    "text": "Menu"
+   },
+   {
+    "bid": "19950",
+    "tag": "label",
+    "cells": 23,
+    "text": "What time do you want to pick up your truck?"
+   },
+   {
+    "bid": "19955",
+    "tag": "select",
+    "cells": 23,
+    "text": "Select Pick-up Time 06:00 AM 06:30 AM 07:00 AM 07:30 AM 08:00 AM 08:30 AM 09:00 AM 09:30 AM 10:00 AM 10:30 AM 11:00 AM 11:30 AM 12:00 PM 12:30 PM 01:00 PM 01:30"
+   },
+   {
+    "bid": "20082",
+    "tag": "label",
+    "cells": 21,
+    "text": "Where do you want to return your truck"
+   },
+   {
+    "bid": "20041",
+    "tag": "label",
+    "cells": 20,
+    "text": "Will you return the truck to a different location"
+   },
+   {
+    "bid": "19898",
+    "tag": "label",
+    "cells": 11,
+    "text": "Where do you want to pick up your truck?"
+   },
+   {
+    "bid": "19914",
+    "tag": "label",
+    "cells": 11,
+    "text": "When do you want to pick up your truck?"
+   }
+  ],
+  "truncated_owners": [],
+  "signal_owners": [
+   {
+    "bid": "19800",
+    "tag": "div",
+    "cells": 321,
+    "text": "Apply 20DIS Coupon Code"
+   },
+   {
+    "bid": "19645",
+    "tag": "div",
+    "cells": 6,
+    "text": "Menu"
+   },
+   {
+    "bid": "20134",
+    "tag": "label",
+    "cells": 6,
+    "text": "Discount Code:"
+   },
+   {
+    "bid": "20082",
+    "tag": "label",
+    "cells": 3,
+    "text": "Where do you want to return your truck"
+   },
+   {
+    "bid": "20109",
+    "tag": "label",
+    "cells": 2,
+    "text": "Flexible Dates"
+   },
+   {
+    "bid": "20041",
+    "tag": "label",
+    "cells": 1,
+    "text": "Will you return the truck to a different location"
+   },
+   {
+    "bid": "21351",
+    "tag": "a",
+    "cells": 1,
+    "text": "Site feedback Will open a new window"
+   }
+  ],
+  "ref_action": "ELEMENT: AN\nACTION: TYPE\nVALUE: 08817",
+  "gold": "TYPE 08817",
+  "ref_correct": true
+ },
+ {
+  "image": "table_1.png",
+  "page_type": "table",
+  "action_uid": "60888ab2-b605-4886-8dac-6ba72b6cde0a",
+  "website": "budget",
+  "task": "Rent a truck with the lowest rent with two dozen furniture pads for 100 miles at zip 08817 on April 12 at 2:30 pm rented truck is to be returned to the exact location and date, and the pickup and drop off will be at the nearest location.",
+  "grid_hw": [
+   22,
+   40
+  ],
+  "counts": {
+   "always_keep": 82,
+   "visual_mismatch": 0,
+   "visual_signal": 405,
+   "representative": 75,
+   "overlap": 242,
+   "text_not_in_dom": 0,
+   "background": 17,
+   "other": 59
+  },
+  "n_dom_lines": 137,
+  "dom_lines_head": [
+   "[38648] <li> Existing Reservations",
+   "[38653] <li> Moving Trucks & Accessories",
+   "[38658] <li> Locations",
+   "[38663] <li> Deals",
+   "[38668] <li> Moving Resources",
+   "[38673] <li> Commercial Truck Rental",
+   "[38712] <div> Apply 20DIS Coupon Code",
+   "[38750] <h1> Truck rental that fits your budget",
+   "[38342] <img alt=\"Truck rental that fits your budget\" title=\"Truck rental that fits your budget\"> Truck rental that fits your budget",
+   "[38811] <label> Where do you want to pick up your truck?",
+   "[38816] <input placeholder=\"US City,State or Zip Code\" type=\"text\"> ",
+   "[38828] <label> When do you want to pick up your truck?",
+   "[38356] <input placeholder=\"mm/dd/yyyy\" type=\"text\"> ",
+   "[38864] <label> What time do you want to pick up your truck?",
+   "[38869] <select> Select Pick-up Time 06:00 AM 06:30 AM 07:00 AM 07:30 AM 08:00 AM 08:30 AM 09:00 AM 09:30 AM 10:00 AM 10:30 AM 11:00 AM 11:30 AM 12:00 PM 12:30 PM 01:0…",
+   "[38955] <label> Will you return the truck to a different location",
+   "[38960] <input value=\"OW\" type=\"radio\"> ",
+   "[38962] <span> Yes",
+   "[38965] <input value=\"LO\" type=\"radio\"> ",
+   "[38967] <span> No",
+   "[38996] <label> Where do you want to return your truck",
+   "[39001] <input placeholder=\"US City,State or Zip Code\" type=\"text\"> ",
+   "[39023] <label title=\"flexible Dates\"> Flexible Dates",
+   "[38359] <button type=\"button\"> ",
+   "[39048] <label> Discount Code:"
+  ],
+  "dropped_owners": [
+   {
+    "bid": "38712",
+    "tag": "div",
+    "cells": 242,
+    "text": "Apply 20DIS Coupon Code"
+   },
+   {
+    "bid": "38811",
+    "tag": "label",
+    "cells": 12,
+    "text": "Where do you want to pick up your truck?"
+   },
+   {
+    "bid": "38828",
+    "tag": "label",
+    "cells": 11,
+    "text": "When do you want to pick up your truck?"
+   },
+   {
+    "bid": "42897",
+    "tag": "select",
+    "cells": 5,
+    "text": "April 2023 May 2023 June 2023 July 2023 August 2023 September 2023"
+   },
+   {
+    "bid": "38996",
+    "tag": "label",
+    "cells": 4,
+    "text": "Where do you want to return your truck"
+   },
+   {
+    "bid": "40266",
+    "tag": "a",
+    "cells": 4,
+    "text": "Site feedback Will open a new window"
+   },
+   {
+    "bid": "42722",
+    "tag": "td",
+    "cells": 4,
+    "text": "6"
+   },
+   {
+    "bid": "42877",
+    "tag": "td",
+    "cells": 4,
+    "text": "6"
+   }
+  ],
+  "truncated_owners": [],
+  "signal_owners": [
+   {
+    "bid": "38712",
+    "tag": "div",
+    "cells": 401,
+    "text": "Apply 20DIS Coupon Code"
+   },
+   {
+    "bid": "42543",
+    "tag": "div",
+    "cells": 36,
+    "text": "Select Pick-up Date"
+   },
+   {
+    "bid": "38864",
+    "tag": "label",
+    "cells": 24,
+    "text": "What time do you want to pick up your truck?"
+   },
+   {
+    "bid": "38869",
+    "tag": "select",
+    "cells": 24,
+    "text": "Select Pick-up Time 06:00 AM 06:30 AM 07:00 AM 07:30 AM 08:00 AM 08:30 AM 09:00 AM 09:30 AM 10:00 AM 10:30 AM 11:00 AM 11:30 AM 12:00 PM 12:30 PM 01:00 PM 01:30"
+   },
+   {
+    "bid": "38955",
+    "tag": "label",
+    "cells": 20,
+    "text": "Will you return the truck to a different location"
+   },
+   {
+    "bid": "38811",
+    "tag": "label",
+    "cells": 12,
+    "text": "Where do you want to pick up your truck?"
+   },
+   {
+    "bid": "38653",
+    "tag": "li",
+    "cells": 9,
+    "text": "Moving Trucks & Accessories"
+   },
+   {
+    "bid": "38673",
+    "tag": "li",
+    "cells": 8,
+    "text": "Commercial Truck Rental"
+   }
+  ],
+  "ref_action": "ELEMENT: D\nACTION: CLICK\nVALUE:",
+  "gold": "CLICK",
+  "ref_correct": true
+ },
+ {
+  "image": "form_1.png",
+  "page_type": "form",
+  "action_uid": "43809daf-0eb6-40ab-96df-0c2bf143e25c",
+  "website": "budget",
+  "task": "Rent a truck with the lowest rent with two dozen furniture pads for 100 miles at zip 08817 on April 12 at 2:30 pm rented truck is to be returned to the exact location and date, and the pickup and drop off will be at the nearest location.",
+  "grid_hw": [
+   22,
+   40
+  ],
+  "counts": {
+   "always_keep": 26,
+   "visual_mismatch": 82,
+   "visual_signal": 406,
+   "representative": 8,
+   "overlap": 334,
+   "text_not_in_dom": 0,
+   "background": 0,
+   "other": 24
+  },
+  "n_dom_lines": 30,
+  "dom_lines_head": [
+   "[47959] <div> Menu",
+   "[47759] <img alt=\"Budget Truck Rental\" title=\"Budget Truck Rental\"> Budget Truck Rental",
+   "[48004] <input placeholder=\"Search\" type=\"text\"> ",
+   "[48051] <a> Existing Reservations",
+   "[48056] <a> Moving Trucks & Accessories",
+   "[48061] <a> Locations",
+   "[48066] <a> Deals",
+   "[48071] <a> Moving Resources",
+   "[48076] <a> Commercial Truck Rental",
+   "[48114] <div> Apply 20DIS Coupon Code",
+   "[48145] <div> Truck rental that fits your budget",
+   "[48212] <label> Where do you want to pick up your truck?",
+   "[48217] <input placeholder=\"US City,State or Zip Code\" type=\"text\"> ",
+   "[48229] <label> When do you want to pick up your truck?",
+   "[47762] <input placeholder=\"mm/dd/yyyy\" type=\"text\"> ",
+   "[48265] <label> What time do you want to pick up your truck?",
+   "[47746] <select> Select Pick-up Time 06:00 AM 06:30 AM 07:00 AM 07:30 AM 08:00 AM 08:30 AM 09:00 AM 09:30 AM 10:00 AM 10:30 AM 11:00 AM 11:30 AM 12:00 PM 12:30 PM 01:0…",
+   "[48355] <label> Will you return the truck to a different location",
+   "[48360] <input value=\"OW\" type=\"radio\"> ",
+   "[48362] <span> Yes",
+   "[48365] <input value=\"LO\" type=\"radio\"> ",
+   "[48367] <span> No",
+   "[48396] <label> Where do you want to return your truck",
+   "[48401] <input placeholder=\"US City,State or Zip Code\" type=\"text\"> ",
+   "[48423] <label title=\"flexible Dates\"> Flexible Dates"
+  ],
+  "dropped_owners": [
+   {
+    "bid": "48114",
+    "tag": "div",
+    "cells": 307,
+    "text": "Apply 20DIS Coupon Code"
+   },
+   {
+    "bid": "47959",
+    "tag": "div",
+    "cells": 27,
+    "text": "Menu"
+   },
+   {
+    "bid": "48265",
+    "tag": "label",
+    "cells": 23,
+    "text": "What time do you want to pick up your truck?"
+   },
+   {
+    "bid": "47746",
+    "tag": "select",
+    "cells": 23,
+    "text": "Select Pick-up Time 06:00 AM 06:30 AM 07:00 AM 07:30 AM 08:00 AM 08:30 AM 09:00 AM 09:30 AM 10:00 AM 10:30 AM 11:00 AM 11:30 AM 12:00 PM 12:30 PM 01:00 PM 01:30"
+   },
+   {
+    "bid": "48396",
+    "tag": "label",
+    "cells": 21,
+    "text": "Where do you want to return your truck"
+   },
+   {
+    "bid": "48355",
+    "tag": "label",
+    "cells": 20,
+    "text": "Will you return the truck to a different location"
+   },
+   {
+    "bid": "48212",
+    "tag": "label",
+    "cells": 12,
+    "text": "Where do you want to pick up your truck?"
+   },
+   {
+    "bid": "48229",
+    "tag": "label",
+    "cells": 11,
+    "text": "When do you want to pick up your truck?"
+   }
+  ],
+  "truncated_owners": [],
+  "signal_owners": [
+   {
+    "bid": "48114",
+    "tag": "div",
+    "cells": 400,
+    "text": "Apply 20DIS Coupon Code"
+   },
+   {
+    "bid": "48145",
+    "tag": "div",
+    "cells": 40,
+    "text": "Truck rental that fits your budget"
+   },
+   {
+    "bid": "48212",
+    "tag": "label",
+    "cells": 12,
+    "text": "Where do you want to pick up your truck?"
+   },
+   {
+    "bid": "47959",
+    "tag": "div",
+    "cells": 6,
+    "text": "Menu"
+   },
+   {
+    "bid": "48448",
+    "tag": "label",
+    "cells": 6,
+    "text": "Discount Code:"
+   },
+   {
+    "bid": "48396",
+    "tag": "label",
+    "cells": 2,
+    "text": "Where do you want to return your truck"
+   },
+   {
+    "bid": "48423",
+    "tag": "label",
+    "cells": 2,
+    "text": "Flexible Dates"
+   },
+   {
+    "bid": "48355",
+    "tag": "label",
+    "cells": 1,
+    "text": "Will you return the truck to a different location"
+   }
+  ],
+  "ref_action": "ELEMENT: AH\nACTION: SELECT\nVALUE: 02:30 PM",
+  "gold": "SELECT 02 30 PM",
+  "ref_correct": true
+ }
+]

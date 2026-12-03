@@ -1,0 +1,1225 @@
+[
+ {
+  "image": "table_0.png",
+  "page_type": "table",
+  "action_uid": "050bde66-16bb-4c60-947a-d99b4f0dbd44",
+  "website": "sixflags",
+  "task": "Buy a diamond pass in New York's, Great escape park, add one meal dining plan to it, and select the flexible payment plan for Jame Jones. The email address is jame_jones@hotmail.com, zip code 10005 and age is 35.",
+  "grid_hw": [
+   22,
+   40
+  ],
+  "counts": {
+   "always_keep": 115,
+   "visual_mismatch": 5,
+   "visual_signal": 155,
+   "representative": 31,
+   "overlap": 119,
+   "text_not_in_dom": 298,
+   "background": 59,
+   "other": 98
+  },
+  "n_dom_lines": 91,
+  "dom_lines_head": [
+   "[367359] <a> Skip to Content ENTER",
+   "[367367] <a> Skip to Menu ENTER",
+   "[367375] <a> Skip to Footer ENTER",
+   "[367681] <span> Plan Your",
+   "[367684] <span> Thrills at",
+   "[367689] <button> Great Escape",
+   "[368746] <a> Help",
+   "[368806] <a> Jobs",
+   "[368811] <a role=\"link\"> Promo",
+   "[368832] <a> Groups",
+   "[368856] <input placeholder=\"Search...\" type=\"text\"> ",
+   "[369038] <span> Plan Your",
+   "[369041] <span> Thrills at",
+   "[369046] <button> Great Escape",
+   "[370103] <a> Help",
+   "[370163] <a> Jobs",
+   "[370168] <a role=\"link\"> Promo",
+   "[370189] <a> Groups",
+   "[370213] <input placeholder=\"Search...\" type=\"text\"> ",
+   "[367027] <img alt=\"Six Flags Great Escape logo\"> Six Flags Great Escape logo",
+   "[370413] <a> Park Hours & Calendar Closed Today",
+   "[370529] <a> Tickets & Passes",
+   "[370624] <a> Rides & Experiences",
+   "[370682] <a> Events",
+   "[370699] <a> Plan Your Visit"
+  ],
+  "dropped_owners": [
+   {
+    "bid": "378730",
+    "tag": "td",
+    "cells": 37,
+    "text": "By buying your Pass using the Flexible Pay plan, you authorize us to charge the payment card that you provide us on the dates and in the amounts as described ab"
+   },
+   {
+    "bid": "372464",
+    "tag": "h1",
+    "cells": 35,
+    "text": "Tickets & Passes"
+   },
+   {
+    "bid": "378665",
+    "tag": "td",
+    "cells": 27,
+    "text": "Email Address: jame_jones@hotmail.com"
+   },
+   {
+    "bid": "378655",
+    "tag": "td",
+    "cells": 22,
+    "text": "Mailing Address:"
+   },
+   {
+    "bid": "378634",
+    "tag": "td",
+    "cells": 9,
+    "text": "Cell Phone:"
+   },
+   {
+    "bid": "378711",
+    "tag": "td",
+    "cells": 9,
+    "text": "Zip: / Postal Code: 10005"
+   },
+   {
+    "bid": "372786",
+    "tag": "a",
+    "cells": 8,
+    "text": "$69.99 Or as low as $ 8 .99 /mo after $25.05 initial payment 2023 Platinum Pass Valid for the entirety of 2023 General Parking Unlimited visits to Six Flags Gre"
+   },
+   {
+    "bid": "370413",
+    "tag": "a",
+    "cells": 7,
+    "text": "Park Hours & Calendar Closed Today"
+   }
+  ],
+  "truncated_owners": [
+   {
+    "bid": "378730",
+    "tag": "td",
+    "cells": 270,
+    "text": "By buying your Pass using the Flexible Pay plan, you authorize us to charge the payment card that you provide us on the dates and in the amounts as described ab"
+   },
+   {
+    "bid": "372663",
+    "tag": "a",
+    "cells": 60,
+    "text": "$59.99 Or as low as $ 7 .99 /mo after $20.04 initial payment 2023 Gold Pass General Parking Unlimited visits to Six Flags Great Escape 5% Food & Merchandise dis"
+   },
+   {
+    "bid": "372786",
+    "tag": "a",
+    "cells": 54,
+    "text": "$69.99 Or as low as $ 8 .99 /mo after $25.05 initial payment 2023 Platinum Pass Valid for the entirety of 2023 General Parking Unlimited visits to Six Flags Gre"
+   },
+   {
+    "bid": "380204",
+    "tag": "li",
+    "cells": 51,
+    "text": "I consent to the use of electronic signatures and electronic records for the Contract and all other Documents relating to the Contract."
+   },
+   {
+    "bid": "372910",
+    "tag": "a",
+    "cells": 35,
+    "text": "$149.99 Or as low as $ 11 .99 /mo after $54.07 initial payment 2023 Diamond Pass Best Value! Preferred Parking Unlimited visits to Six Flags Great Escape 20% Fo"
+   },
+   {
+    "bid": "372464",
+    "tag": "h1",
+    "cells": 26,
+    "text": "Tickets & Passes"
+   },
+   {
+    "bid": "378697",
+    "tag": "td",
+    "cells": 14,
+    "text": "State: / Province:"
+   },
+   {
+    "bid": "378711",
+    "tag": "td",
+    "cells": 14,
+    "text": "Zip: / Postal Code: 10005"
+   }
+  ],
+  "signal_owners": [
+   {
+    "bid": "378730",
+    "tag": "td",
+    "cells": 54,
+    "text": "By buying your Pass using the Flexible Pay plan, you authorize us to charge the payment card that you provide us on the dates and in the amounts as described ab"
+   },
+   {
+    "bid": "378549",
+    "tag": "h3",
+    "cells": 31,
+    "text": "Flex Pay Retail Installment Contract"
+   },
+   {
+    "bid": "378554",
+    "tag": "td",
+    "cells": 20,
+    "text": "SELLER AND CREDITOR: Great Escape Theme Park L.P., dba The Great Escape Street Address: Six Flags. Attention: Season Pass Payment Plan. 1172 Route 9 Queensbury,"
+   },
+   {
+    "bid": "372910",
+    "tag": "a",
+    "cells": 19,
+    "text": "$149.99 Or as low as $ 11 .99 /mo after $54.07 initial payment 2023 Diamond Pass Best Value! Preferred Parking Unlimited visits to Six Flags Great Escape 20% Fo"
+   },
+   {
+    "bid": "378573",
+    "tag": "td",
+    "cells": 18,
+    "text": "Date: 04/06/2023"
+   },
+   {
+    "bid": "368832",
+    "tag": "a",
+    "cells": 15,
+    "text": "Groups"
+   },
+   {
+    "bid": "367359",
+    "tag": "a",
+    "cells": 14,
+    "text": "Skip to Content ENTER"
+   },
+   {
+    "bid": "367367",
+    "tag": "a",
+    "cells": 14,
+    "text": "Skip to Menu ENTER"
+   }
+  ],
+  "ref_action": "ELEMENT: AS\nACTION: CLICK\nVALUE:",
+  "gold": "CLICK",
+  "ref_correct": false
+ },
+ {
+  "image": "image_0.png",
+  "page_type": "image",
+  "action_uid": "62c8edb4-1cad-440c-98da-98c1127a4c4b",
+  "website": "carmax",
+  "task": "see Nissan and Honda cars for sale near Kentwood, MI 49512",
+  "grid_hw": [
+   22,
+   40
+  ],
+  "counts": {
+   "always_keep": 348,
+   "visual_mismatch": 2,
+   "visual_signal": 61,
+   "representative": 72,
+   "overlap": 369,
+   "text_not_in_dom": 0,
+   "background": 0,
+   "other": 28
+  },
+  "n_dom_lines": 353,
+  "dom_lines_head": [
+   "[111816] <li role=\"presentation\"> Kia (2,031)",
+   "[111821] <input value=\"on\" type=\"checkbox\"> ",
+   "[111832] <li role=\"presentation\"> Land Rover (365)",
+   "[111837] <input value=\"on\" type=\"checkbox\"> ",
+   "[111848] <li role=\"presentation\"> Lexus (612)",
+   "[111853] <input value=\"on\" type=\"checkbox\"> ",
+   "[111864] <li role=\"presentation\"> Lincoln (260)",
+   "[111869] <input value=\"on\" type=\"checkbox\"> ",
+   "[111880] <li role=\"presentation\"> Mazda (952)",
+   "[111885] <input value=\"on\" type=\"checkbox\"> ",
+   "[111896] <li role=\"presentation\"> Mercedes-Benz (953)",
+   "[111901] <input value=\"on\" type=\"checkbox\"> ",
+   "[111912] <li role=\"presentation\"> Mini (386)",
+   "[111917] <input value=\"on\" type=\"checkbox\"> ",
+   "[111928] <li role=\"presentation\"> Mitsubishi (368)",
+   "[111933] <input value=\"on\" type=\"checkbox\"> ",
+   "[110734] <li role=\"presentation\"> Nissan (2,794)",
+   "[111948] <input value=\"on\" type=\"checkbox\"> ",
+   "[111959] <li role=\"presentation\"> Porsche (129)",
+   "[111964] <input value=\"on\" type=\"checkbox\"> ",
+   "[111975] <li role=\"presentation\"> Ram (471)",
+   "[111980] <input value=\"on\" type=\"checkbox\"> ",
+   "[111991] <li role=\"presentation\"> Scion (58)",
+   "[111996] <input value=\"on\" type=\"checkbox\"> ",
+   "[112007] <li role=\"presentation\"> Smart (15)"
+  ],
+  "dropped_owners": [
+   {
+    "bid": "111848",
+    "tag": "li",
+    "cells": 28,
+    "text": "Lexus (612)"
+   },
+   {
+    "bid": "111928",
+    "tag": "li",
+    "cells": 28,
+    "text": "Mitsubishi (368)"
+   },
+   {
+    "bid": "111959",
+    "tag": "li",
+    "cells": 28,
+    "text": "Porsche (129)"
+   },
+   {
+    "bid": "111991",
+    "tag": "li",
+    "cells": 28,
+    "text": "Scion (58)"
+   },
+   {
+    "bid": "112039",
+    "tag": "li",
+    "cells": 28,
+    "text": "Tesla (61)"
+   },
+   {
+    "bid": "114229",
+    "tag": "div",
+    "cells": 20,
+    "text": "Colors"
+   },
+   {
+    "bid": "114513",
+    "tag": "div",
+    "cells": 20,
+    "text": "Colors"
+   },
+   {
+    "bid": "111880",
+    "tag": "li",
+    "cells": 19,
+    "text": "Mazda (952)"
+   }
+  ],
+  "truncated_owners": [],
+  "signal_owners": [
+   {
+    "bid": "114744",
+    "tag": "button",
+    "cells": 16,
+    "text": "Get Your Offer"
+   },
+   {
+    "bid": "115500",
+    "tag": "div",
+    "cells": 13,
+    "text": "Overwhelmed by options? We can help"
+   },
+   {
+    "bid": "115502",
+    "tag": "div",
+    "cells": 13,
+    "text": "Explore customer reviews, pros & cons, reliability ratings and more"
+   },
+   {
+    "bid": "112814",
+    "tag": "td",
+    "cells": 10,
+    "text": "Sunroof(s)"
+   },
+   {
+    "bid": "113964",
+    "tag": "td",
+    "cells": 10,
+    "text": "Exterior"
+   },
+   {
+    "bid": "113952",
+    "tag": "td",
+    "cells": 9,
+    "text": "11,865"
+   },
+   {
+    "bid": "112812",
+    "tag": "td",
+    "cells": 8,
+    "text": "Panoramic Sunroof"
+   },
+   {
+    "bid": "113959",
+    "tag": "div",
+    "cells": 8,
+    "text": "Colors"
+   }
+  ],
+  "ref_action": "ELEMENT: I\nACTION: CLICK\nVALUE:",
+  "gold": "CLICK",
+  "ref_correct": true
+ },
+ {
+  "image": "body_1.png",
+  "page_type": "body",
+  "action_uid": "ed7e93ab-3da7-4df9-b58c-4870bb28df85",
+  "website": "jetblue",
+  "task": "Look for a business class flight to Paris from Salt Lake City on June 2, with a return on June 7, and checkout",
+  "grid_hw": [
+   22,
+   40
+  ],
+  "counts": {
+   "always_keep": 0,
+   "visual_mismatch": 13,
+   "visual_signal": 88,
+   "representative": 9,
+   "overlap": 38,
+   "text_not_in_dom": 0,
+   "background": 546,
+   "other": 186
+  },
+  "n_dom_lines": 22,
+  "dom_lines_head": [
+   "[42922] <a> Sort & Filter",
+   "[42990] <button> From $ 1,537 See fares",
+   "[42995] <label> From",
+   "[43001] <label> 1,537",
+   "[43010] <button> $ 4,373 Enjoy lie-flat seats in Business",
+   "[43019] <label> 4,373",
+   "[43036] <h3> Economy",
+   "[43043] <div> Seating and amenities vary by airline. Please check with the airlines website for details.",
+   "[43048] <span> $",
+   "[43050] <label> 1,537",
+   "[43060] <h3> Business Lie-Flat",
+   "[43067] <div> Features lie-flat seats, and an elevated experience in the air and on the ground.",
+   "[43072] <span> $",
+   "[42458] <label> 4,373",
+   "[43149] <button> From $ 1,136 See fares",
+   "[43154] <label> From",
+   "[43160] <label> 1,136",
+   "[43169] <div> Dont worry, you searched correctly. This route has limited flights per day.",
+   "[43176] <span> Always on",
+   "[43188] <sup> 1",
+   "[43196] <sup> 2",
+   "[43204] <sup> 3"
+  ],
+  "dropped_owners": [
+   {
+    "bid": "43169",
+    "tag": "div",
+    "cells": 28,
+    "text": "Dont worry, you searched correctly. This route has limited flights per day."
+   },
+   {
+    "bid": "43043",
+    "tag": "div",
+    "cells": 5,
+    "text": "Seating and amenities vary by airline. Please check with the airlines website for details."
+   },
+   {
+    "bid": "43067",
+    "tag": "div",
+    "cells": 5,
+    "text": "Features lie-flat seats, and an elevated experience in the air and on the ground."
+   }
+  ],
+  "truncated_owners": [],
+  "signal_owners": [
+   {
+    "bid": "43160",
+    "tag": "label",
+    "cells": 4,
+    "text": "1,136"
+   },
+   {
+    "bid": "42922",
+    "tag": "a",
+    "cells": 3,
+    "text": "Sort & Filter"
+   },
+   {
+    "bid": "43001",
+    "tag": "label",
+    "cells": 3,
+    "text": "1,537"
+   },
+   {
+    "bid": "43019",
+    "tag": "label",
+    "cells": 3,
+    "text": "4,373"
+   },
+   {
+    "bid": "43050",
+    "tag": "label",
+    "cells": 3,
+    "text": "1,537"
+   },
+   {
+    "bid": "43060",
+    "tag": "h3",
+    "cells": 3,
+    "text": "Business Lie-Flat"
+   },
+   {
+    "bid": "43067",
+    "tag": "div",
+    "cells": 3,
+    "text": "Features lie-flat seats, and an elevated experience in the air and on the ground."
+   },
+   {
+    "bid": "42458",
+    "tag": "label",
+    "cells": 3,
+    "text": "4,373"
+   }
+  ],
+  "ref_action": "ELEMENT: S\nACTION: CLICK\nVALUE:",
+  "gold": "CLICK",
+  "ref_correct": true
+ },
+ {
+  "image": "form_0.png",
+  "page_type": "form",
+  "action_uid": "b7443bc4-bed9-4ca7-9e7e-9a92fa296b09",
+  "website": "mbta",
+  "task": "View the latest job openings in safety with a salary above 100k per annum, check the details, and apply.",
+  "grid_hw": [
+   22,
+   40
+  ],
+  "counts": {
+   "always_keep": 16,
+   "visual_mismatch": 0,
+   "visual_signal": 19,
+   "representative": 27,
+   "overlap": 317,
+   "text_not_in_dom": 165,
+   "background": 93,
+   "other": 243
+  },
+  "n_dom_lines": 59,
+  "dom_lines_head": [
+   "[28192] <li> $152,070.00 - $202,760.00 Annually",
+   "[27507] <li> Department: MBTA - Heavy Rail Transportation",
+   "[28223] <button type=\"submit\"> ",
+   "[28226] <button type=\"submit\"> ",
+   "[28229] <button type=\"submit\"> ",
+   "[28232] <button type=\"submit\"> ",
+   "[28243] <a> Budget Analyst",
+   "[28252] <li> $80,412.80 Annually",
+   "[28255] <li> Department: MBTA - South Coast Rail",
+   "[28284] <button type=\"submit\"> ",
+   "[28287] <button type=\"submit\"> ",
+   "[28290] <button type=\"submit\"> ",
+   "[28293] <button type=\"submit\"> ",
+   "[28304] <a> Budget and Labor Analyst",
+   "[28313] <li> $61,580.00 - $85,000.00 Annually",
+   "[28316] <li> Department: MBTA - Budget",
+   "[28345] <button type=\"submit\"> ",
+   "[28348] <button type=\"submit\"> ",
+   "[28351] <button type=\"submit\"> ",
+   "[28354] <button type=\"submit\"> ",
+   "[28365] <a> Bus Operator",
+   "[28371] <li> $22.21 Hourly",
+   "[28374] <li> Department: MBTA - Bus Transportation",
+   "[29646] <a> Terms of Use",
+   "[29649] <a> Terms of Use"
+  ],
+  "dropped_owners": [
+   {
+    "bid": "31798",
+    "tag": "label",
+    "cells": 42,
+    "text": "MBTA - Orange Line Transformation (2 Jobs)"
+   },
+   {
+    "bid": "31836",
+    "tag": "label",
+    "cells": 42,
+    "text": "MBTA - Power Systems Maintenance (2 Jobs)"
+   },
+   {
+    "bid": "31874",
+    "tag": "label",
+    "cells": 42,
+    "text": "MBTA - Railroad Operations (3 Jobs)"
+   },
+   {
+    "bid": "31911",
+    "tag": "label",
+    "cells": 42,
+    "text": "MBTA - Security (3 Jobs)"
+   },
+   {
+    "bid": "31949",
+    "tag": "label",
+    "cells": 42,
+    "text": "MBTA - South Coast Rail (1 Jobs)"
+   },
+   {
+    "bid": "31987",
+    "tag": "label",
+    "cells": 42,
+    "text": "MBTA - Transportation Access (1 Jobs)"
+   },
+   {
+    "bid": "28316",
+    "tag": "li",
+    "cells": 37,
+    "text": "Department: MBTA - Budget"
+   },
+   {
+    "bid": "29656",
+    "tag": "p",
+    "cells": 36,
+    "text": "This Policy does not apply to (1) personal data controlled by our Customers (employers that utilize our Services, described further below); (2) personal data co"
+   }
+  ],
+  "truncated_owners": [
+   {
+    "bid": "29656",
+    "tag": "p",
+    "cells": 94,
+    "text": "This Policy does not apply to (1) personal data controlled by our Customers (employers that utilize our Services, described further below); (2) personal data co"
+   },
+   {
+    "bid": "29668",
+    "tag": "p",
+    "cells": 71,
+    "text": "Our Customers are organizations such as federal, state, local, tribal, or other municipal government agencies (including administrative agencies, departments, a"
+   },
+   {
+    "bid": "28374",
+    "tag": "li",
+    "cells": 31,
+    "text": "Department: MBTA - Bus Transportation"
+   },
+   {
+    "bid": "28252",
+    "tag": "li",
+    "cells": 14,
+    "text": "$80,412.80 Annually"
+   },
+   {
+    "bid": "28255",
+    "tag": "li",
+    "cells": 14,
+    "text": "Department: MBTA - South Coast Rail"
+   },
+   {
+    "bid": "28371",
+    "tag": "li",
+    "cells": 14,
+    "text": "$22.21 Hourly"
+   },
+   {
+    "bid": "31836",
+    "tag": "label",
+    "cells": 1,
+    "text": "MBTA - Power Systems Maintenance (2 Jobs)"
+   },
+   {
+    "bid": "31874",
+    "tag": "label",
+    "cells": 1,
+    "text": "MBTA - Railroad Operations (3 Jobs)"
+   }
+  ],
+  "signal_owners": [
+   {
+    "bid": "28304",
+    "tag": "a",
+    "cells": 9,
+    "text": "Budget and Labor Analyst"
+   },
+   {
+    "bid": "28243",
+    "tag": "a",
+    "cells": 5,
+    "text": "Budget Analyst"
+   },
+   {
+    "bid": "28365",
+    "tag": "a",
+    "cells": 5,
+    "text": "Bus Operator"
+   }
+  ],
+  "ref_action": "ELEMENT: AA\nACTION: CLICK\nVALUE:",
+  "gold": "CLICK",
+  "ref_correct": true
+ },
+ {
+  "image": "image_1.png",
+  "page_type": "image",
+  "action_uid": "42a48a5e-24b2-4510-a731-248be4981a5f",
+  "website": "target",
+  "task": "Find the 24 count cheapest septic safe mega-size toiler paper in buy-and-save offers and add to the cart for pick-up.",
+  "grid_hw": [
+   22,
+   40
+  ],
+  "counts": {
+   "always_keep": 428,
+   "visual_mismatch": 71,
+   "visual_signal": 7,
+   "representative": 26,
+   "overlap": 30,
+   "text_not_in_dom": 0,
+   "background": 170,
+   "other": 148
+  },
+  "n_dom_lines": 95,
+  "dom_lines_head": [
+   "[114732] <div> 43201 Columbus Ohio State U Registry Weekly Ad RedCard Target Circle Find Stores",
+   "[114781] <a> Categories",
+   "[114793] <a> Deals",
+   "[114800] <a> Whats New",
+   "[114807] <a> Pickup & Delivery",
+   "[114815] <input placeholder=\"Search\" type=\"search\"> ",
+   "[114820] <button type=\"submit\"> go",
+   "[114825] <a> Sign in",
+   "[114648] <img alt=\"Account\"> Account",
+   "[114833] <a> cart 0 items",
+   "[114909] <p> sponsored",
+   "[114919] <button type=\"button\"> Choose another option",
+   "[114925] <button type=\"button\"> Pickup In-store pickup, ready within 2 hours",
+   "[114940] <h2> Columbus Ohio State U",
+   "[114944] <span> Columbus, Ohio",
+   "[114947] <button type=\"button\"> More stores nearby",
+   "[114954] <button type=\"button\"> Filter",
+   "[114961] <button> ",
+   "[114970] <button type=\"button\"> Type",
+   "[114973] <button type=\"button\"> Brand",
+   "[114976] <button type=\"button\"> Size",
+   "[114979] <button type=\"button\"> Features",
+   "[114982] <button type=\"button\"> Guest Rating",
+   "[114985] <button type=\"button\"> Price",
+   "[114988] <button type=\"button\"> FPO/APO"
+  ],
+  "dropped_owners": [
+   {
+    "bid": "114925",
+    "tag": "button",
+    "cells": 15,
+    "text": "Pickup In-store pickup, ready within 2 hours"
+   },
+   {
+    "bid": "115145",
+    "tag": "a",
+    "cells": 8,
+    "text": "Soft & Strong Toilet Paper - up & up"
+   },
+   {
+    "bid": "115036",
+    "tag": "a",
+    "cells": 7,
+    "text": "Charmin Ultra Soft Toilet Paper"
+   },
+   {
+    "bid": "115164",
+    "tag": "a",
+    "cells": 2,
+    "text": "4 out of 5 stars with 1422 ratings 1422"
+   },
+   {
+    "bid": "115047",
+    "tag": "a",
+    "cells": 1,
+    "text": "Charmin"
+   },
+   {
+    "bid": "115049",
+    "tag": "a",
+    "cells": 1,
+    "text": "4.5 out of 5 stars with 5441 ratings 5441"
+   },
+   {
+    "bid": "115156",
+    "tag": "a",
+    "cells": 1,
+    "text": "up & up"
+   },
+   {
+    "bid": "115158",
+    "tag": "span",
+    "cells": 1,
+    "text": "Only at target"
+   }
+  ],
+  "truncated_owners": [],
+  "signal_owners": [
+   {
+    "bid": "115102",
+    "tag": "button",
+    "cells": 3,
+    "text": "Add to cart"
+   },
+   {
+    "bid": "115220",
+    "tag": "button",
+    "cells": 3,
+    "text": "Add to cart"
+   },
+   {
+    "bid": "114925",
+    "tag": "button",
+    "cells": 1,
+    "text": "Pickup In-store pickup, ready within 2 hours"
+   }
+  ],
+  "ref_action": "ELEMENT: A\nACTION: CLICK\nVALUE:",
+  "gold": "CLICK",
+  "ref_correct": true
+ },
+ {
+  "image": "form_1.png",
+  "page_type": "form",
+  "action_uid": "fcc4a55c-773c-45e6-a084-3f9753b55ad5",
+  "website": "budget",
+  "task": "Find only SUVs & Wagons that can be picked up at SFO on April 20, 2023 and returned on April 27, 2023.",
+  "grid_hw": [
+   22,
+   40
+  ],
+  "counts": {
+   "always_keep": 7,
+   "visual_mismatch": 80,
+   "visual_signal": 549,
+   "representative": 6,
+   "overlap": 14,
+   "text_not_in_dom": 0,
+   "background": 206,
+   "other": 18
+  },
+  "n_dom_lines": 42,
+  "dom_lines_head": [
+   "[23471] <a role=\"button\"> Reservations",
+   "[23511] <a role=\"button\"> Deals",
+   "[23539] <a role=\"button\"> Cars & Services",
+   "[23591] <a role=\"button\"> Fastbreak",
+   "[23613] <a role=\"button\"> Locations",
+   "[23668] <a> Sign In",
+   "[23672] <a> Register",
+   "[23691] <a> Business Rentals",
+   "[23695] <a> Car Sales",
+   "[23699] <a> Customer Care",
+   "[23825] <a> Rent a Moving Truck",
+   "[23831] <img alt=\"Budget Truck\"> Budget Truck",
+   "[23844] <a> Rent a Moving Truck",
+   "[23850] <img alt=\"Budget Truck\"> Budget Truck",
+   "[23859] <div title=\"EXPLORE\"> EXPLORE",
+   "[23968] <input placeholder=\"Enter your pick-up location or zip code\" type=\"text\"> ",
+   "[22750] <img alt=\"Airport Rental Locations\" title=\"Airport Rental Locations\"> Airport Rental Locations",
+   "[23991] <span> 1 results",
+   "[22759] <span> San Francisco Intl Airport",
+   "[24004] <span> , San Francisco",
+   "[24006] <span> , California",
+   "[24008] <span> , United States-(SFO)",
+   "[24020] <span> Keep typing to refine search",
+   "[24024] <span> 1 search results found",
+   "[24028] <div> ..."
+  ],
+  "dropped_owners": [
+   {
+    "bid": "24008",
+    "tag": "span",
+    "cells": 14,
+    "text": ", United States-(SFO)"
+   },
+   {
+    "bid": "24352",
+    "tag": "select",
+    "cells": 7,
+    "text": "Afghanistan Albania Algeria Andorra Angola Anguilla Antigua & Barbuda Argentina Armenia Aruba Australia Austria Azerbaijan Bahamas Bahrain Bangladesh Barbados B"
+   },
+   {
+    "bid": "24004",
+    "tag": "span",
+    "cells": 6,
+    "text": ", San Francisco"
+   },
+   {
+    "bid": "24152",
+    "tag": "div",
+    "cells": 6,
+    "text": "click here"
+   },
+   {
+    "bid": "24006",
+    "tag": "span",
+    "cells": 5,
+    "text": ", California"
+   },
+   {
+    "bid": "24347",
+    "tag": "label",
+    "cells": 2,
+    "text": "I live in:"
+   },
+   {
+    "bid": "22759",
+    "tag": "span",
+    "cells": 1,
+    "text": "San Francisco Intl Airport"
+   }
+  ],
+  "truncated_owners": [],
+  "signal_owners": [
+   {
+    "bid": "26818",
+    "tag": "a",
+    "cells": 80,
+    "text": "LIMITED TIME! Get up to $60 off a 3-day weekend rental + 1 day FREE on a future rental when you pay now. Book Now!"
+   },
+   {
+    "bid": "24967",
+    "tag": "button",
+    "cells": 18,
+    "text": "Select My Car"
+   },
+   {
+    "bid": "24035",
+    "tag": "select",
+    "cells": 16,
+    "text": "midnight 12:30 AM 1:00 AM 1:30 AM 2:00 AM 2:30 AM 3:00 AM 3:30 AM 4:00 AM 4:30 AM 5:00 AM 5:30 AM 6:00 AM 6:30 AM 7:00 AM 7:30 AM 8:00 AM 8:30 AM 9:00 AM 9:30 A"
+   },
+   {
+    "bid": "24185",
+    "tag": "select",
+    "cells": 16,
+    "text": "midnight 12:30 AM 1:00 AM 1:30 AM 2:00 AM 2:30 AM 3:00 AM 3:30 AM 4:00 AM 4:30 AM 5:00 AM 5:30 AM 6:00 AM 6:30 AM 7:00 AM 7:30 AM 8:00 AM 8:30 AM 9:00 AM 9:30 A"
+   },
+   {
+    "bid": "23539",
+    "tag": "a",
+    "cells": 12,
+    "text": "Cars & Services"
+   },
+   {
+    "bid": "23859",
+    "tag": "div",
+    "cells": 12,
+    "text": "EXPLORE"
+   },
+   {
+    "bid": "24008",
+    "tag": "span",
+    "cells": 12,
+    "text": ", United States-(SFO)"
+   },
+   {
+    "bid": "22746",
+    "tag": "div",
+    "cells": 12,
+    "text": "Add Customer ID *"
+   }
+  ],
+  "ref_action": "ELEMENT: Q\nACTION: CLICK\nVALUE:",
+  "gold": "CLICK",
+  "ref_correct": false
+ },
+ {
+  "image": "table_1.png",
+  "page_type": "table",
+  "action_uid": "70d6325b-bc87-4773-9d8e-96427671b767",
+  "website": "airbnb",
+  "task": "Show me cooking online experiences for 4 people on  may 10",
+  "grid_hw": [
+   22,
+   40
+  ],
+  "counts": {
+   "always_keep": 19,
+   "visual_mismatch": 382,
+   "visual_signal": 28,
+   "representative": 84,
+   "overlap": 57,
+   "text_not_in_dom": 0,
+   "background": 180,
+   "other": 130
+  },
+  "n_dom_lines": 194,
+  "dom_lines_head": [
+   "[32099] <a> Airbnb your home",
+   "[32103] <button type=\"button\"> ",
+   "[32109] <button type=\"button\"> 1",
+   "[32465] <button type=\"button\"> Dates Filter not applied",
+   "[32484] <li> Su",
+   "[32486] <li> Mo",
+   "[32488] <li> Tu",
+   "[32490] <li> We",
+   "[32492] <li> Th",
+   "[32494] <li> Fr",
+   "[32496] <li> Sa",
+   "[32500] <li> Su",
+   "[32502] <li> Mo",
+   "[32504] <li> Tu",
+   "[32506] <li> We",
+   "[32508] <li> Th",
+   "[32510] <li> Fr",
+   "[32512] <li> Sa",
+   "[32517] <button type=\"button\"> ",
+   "[32523] <button type=\"button\"> ",
+   "[32534] <h2> March 2023",
+   "[32542] <td role=\"button\"> 1",
+   "[32545] <td role=\"button\"> 2",
+   "[32548] <td role=\"button\"> 3",
+   "[32551] <td role=\"button\"> 4"
+  ],
+  "dropped_owners": [
+   {
+    "bid": "32602",
+    "tag": "td",
+    "cells": 5,
+    "text": "20"
+   },
+   {
+    "bid": "32611",
+    "tag": "td",
+    "cells": 5,
+    "text": "23"
+   },
+   {
+    "bid": "32706",
+    "tag": "td",
+    "cells": 5,
+    "text": "17"
+   },
+   {
+    "bid": "32715",
+    "tag": "td",
+    "cells": 5,
+    "text": "20"
+   },
+   {
+    "bid": "32834",
+    "tag": "td",
+    "cells": 5,
+    "text": "23"
+   },
+   {
+    "bid": "32617",
+    "tag": "td",
+    "cells": 4,
+    "text": "25"
+   },
+   {
+    "bid": "32721",
+    "tag": "td",
+    "cells": 4,
+    "text": "22"
+   },
+   {
+    "bid": "32769",
+    "tag": "td",
+    "cells": 4,
+    "text": "2"
+   }
+  ],
+  "truncated_owners": [],
+  "signal_owners": [
+   {
+    "bid": "32944",
+    "tag": "td",
+    "cells": 9,
+    "text": "22"
+   },
+   {
+    "bid": "32922",
+    "tag": "td",
+    "cells": 6,
+    "text": "15"
+   },
+   {
+    "bid": "32900",
+    "tag": "td",
+    "cells": 5,
+    "text": "8"
+   },
+   {
+    "bid": "32947",
+    "tag": "td",
+    "cells": 5,
+    "text": "23"
+   },
+   {
+    "bid": "32878",
+    "tag": "td",
+    "cells": 4,
+    "text": "1"
+   },
+   {
+    "bid": "32881",
+    "tag": "td",
+    "cells": 4,
+    "text": "2"
+   },
+   {
+    "bid": "32884",
+    "tag": "td",
+    "cells": 4,
+    "text": "3"
+   },
+   {
+    "bid": "32903",
+    "tag": "td",
+    "cells": 4,
+    "text": "9"
+   }
+  ],
+  "ref_action": "ELEMENT: W\nACTION: CLICK\nVALUE:",
+  "gold": "CLICK",
+  "ref_correct": true
+ },
+ {
+  "image": "body_0.png",
+  "page_type": "body",
+  "action_uid": "cb0d7cd9-af31-4211-8548-11374b36649a",
+  "website": "amtrak",
+  "task": "Show me schedules for the Blue water route on Wednesdays",
+  "grid_hw": [
+   22,
+   40
+  ],
+  "counts": {
+   "always_keep": 199,
+   "visual_mismatch": 88,
+   "visual_signal": 19,
+   "representative": 14,
+   "overlap": 258,
+   "text_not_in_dom": 0,
+   "background": 200,
+   "other": 102
+  },
+  "n_dom_lines": 88,
+  "dom_lines_head": [
+   "[76691] <div> BROWSE BY REGION",
+   "[76702] <svg alt=\"regions map\"> regions map",
+   "[78279] <div> Ask Julie Clear input",
+   "[78286] <input role=\"combobox\" placeholder=\"Enter a city or route name\" type=\"text\"> ",
+   "[78346] <a> Trip Planning Map",
+   "[78360] <a> See all routes",
+   "[78458] <a> WHY AMTRAK Amtrak's unique travel experience for families, individuals and groups",
+   "[78469] <a> BEFORE YOU GO Tickets & fares, accessible travel service, security & ID requirements",
+   "[78480] <a> AT THE STATION Boarding information, station lounges, baggage & station services",
+   "[78491] <a> ONBOARD Seating & sleeping, baggage info, train amenities, food & dining",
+   "[78518] <a> DEALS & PROMOTIONS Amtrak travel deals, promotions and other partner offers",
+   "[78529] <a> EVERYDAY DISCOUNTS Savings for Kids, Seniors, Military, Groups and More",
+   "[78540] <a> VACATIONS & RAIL TOURS Train vacation packages throughout North America",
+   "[78551] <a> MULTI-RIDES & RAIL PASSES USA Rail passes, monthly passes and multi-ride tickets",
+   "[78588] <a> JOIN GUEST REWARDS Earn points toward Amtrak reward travel, upgrades and more",
+   "[78599] <a> ABOUT GUEST REWARDS Discover member benefits, ways to earn or redeem points and more",
+   "[78610] <a> WAYS TO EARN Explore ways to earn points that can quickly add up to great rewards",
+   "[78621] <a> OUR CREDIT CARDS Get even more benefits with an Amtrak Guest Rewards credit card",
+   "[78730] <span> MEMBER status",
+   "[78736] <a> SELECT",
+   "[78790] <a> My Trips",
+   "[78800] <a> My Coupons",
+   "[78810] <a> Lounge Access",
+   "[78820] <a> Communication Preferences",
+   "[78830] <a> Sign Out"
+  ],
+  "dropped_owners": [
+   {
+    "bid": "78897",
+    "tag": "a",
+    "cells": 51,
+    "text": "Sign Out"
+   },
+   {
+    "bid": "78890",
+    "tag": "a",
+    "cells": 45,
+    "text": "Communication Preferences"
+   },
+   {
+    "bid": "78855",
+    "tag": "a",
+    "cells": 38,
+    "text": "Account Overview"
+   },
+   {
+    "bid": "79186",
+    "tag": "li",
+    "cells": 34,
+    "text": "6:08p | 6:10p - New Buffalo, MI (NBU)"
+   },
+   {
+    "bid": "79190",
+    "tag": "li",
+    "cells": 34,
+    "text": "6:29p | 6:32p - Niles, MI (NLS)"
+   },
+   {
+    "bid": "79195",
+    "tag": "li",
+    "cells": 34,
+    "text": "6:42p | 6:43p - Dowagiac, MI (DOA)"
+   },
+   {
+    "bid": "79200",
+    "tag": "li",
+    "cells": 34,
+    "text": "7:08p | 7:11p - Kalamazoo, MI (KAL)"
+   },
+   {
+    "bid": "79205",
+    "tag": "li",
+    "cells": 34,
+    "text": "7:33p | 7:38p - Battle Creek, MI (BTL)"
+   }
+  ],
+  "truncated_owners": [],
+  "signal_owners": [
+   {
+    "bid": "79225",
+    "tag": "li",
+    "cells": 7,
+    "text": "10:32p | 10:34p - Lapeer, MI (LPE)"
+   },
+   {
+    "bid": "78890",
+    "tag": "a",
+    "cells": 5,
+    "text": "Communication Preferences"
+   },
+   {
+    "bid": "79231",
+    "tag": "li",
+    "cells": 5,
+    "text": "Show All Stations"
+   },
+   {
+    "bid": "79180",
+    "tag": "li",
+    "cells": 4,
+    "text": "Departs Chicago, IL - Union Station(CHI) - 4:00p"
+   },
+   {
+    "bid": "79200",
+    "tag": "li",
+    "cells": 2,
+    "text": "7:08p | 7:11p - Kalamazoo, MI (KAL)"
+   },
+   {
+    "bid": "79205",
+    "tag": "li",
+    "cells": 2,
+    "text": "7:33p | 7:38p - Battle Creek, MI (BTL)"
+   },
+   {
+    "bid": "79210",
+    "tag": "li",
+    "cells": 2,
+    "text": "8:55p | 9:00p - East Lansing, MI (LNS)"
+   },
+   {
+    "bid": "79215",
+    "tag": "li",
+    "cells": 2,
+    "text": "9:35p | 9:37p - Durand, MI (DRD)"
+   }
+  ],
+  "ref_action": "ELEMENT: AV\nACTION: CLICK\nVALUE:",
+  "gold": "CLICK",
+  "ref_correct": true
+ }
+]

@@ -1,0 +1,155 @@
+{
+  "args": {
+    "run": 0,
+    "model": null,
+    "n_candidates": 50,
+    "crop": "target",
+    "dom_max_chars": 150,
+    "extra_ratios": [
+      1.0
+    ],
+    "sat_threshold": 0.25,
+    "val_threshold": 0.2,
+    "sat_frac": 0.02,
+    "mismatch_std": 30.0,
+    "icon_max_area": 2304,
+    "background_std": 6.0,
+    "max_line_px": 48.0,
+    "char_aspect": 0.6,
+    "density_slack": 3.0,
+    "img_area_frac": 0.3,
+    "min_table_cells": 8,
+    "min_form_fields": 3,
+    "fastv_layer": null,
+    "limit_steps": null,
+    "out_root": "/work/results"
+  },
+  "hf_id": "Qwen/Qwen3-VL-8B-Instruct",
+  "model_snapshot": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "dev_subset": {
+    "split": "test_task",
+    "n_tasks": 50,
+    "sample_seed": 0
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "decoding": {
+    "temperature": 0.0,
+    "max_new_tokens": 1024,
+    "stop_on_action": true
+  },
+  "ratios": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "judge_params": {
+    "area_coverage": 0.9,
+    "always_keep_tags": [
+      "img",
+      "svg",
+      "canvas",
+      "video"
+    ],
+    "always_keep_roles": [
+      "dialog",
+      "alertdialog",
+      "tooltip",
+      "listbox"
+    ],
+    "sat_threshold": 0.25,
+    "val_threshold": 0.2,
+    "sat_frac": 0.02,
+    "mismatch_std": 30.0,
+    "icon_max_area": 2304,
+    "background_std": 6.0,
+    "max_line_px": 48.0,
+    "char_aspect": 0.6,
+    "density_slack": 3.0,
+    "min_keep_overlap": 0.1,
+    "icon_tags": [
+      "a",
+      "button",
+      "i",
+      "span",
+      "svg",
+      "img",
+      "label",
+      "div",
+      "li"
+    ]
+  },
+  "unsupported_always_keep": [
+    "focused_element",
+    "last_action_target"
+  ],
+  "fastv_layer": 2,
+  "layers": [
+    2,
+    4
+  ],
+  "hardware": {
+    "gpu_model": "NVIDIA GeForce RTX 4090",
+    "n_gpus": 1,
+    "cuda": "13.0",
+    "torch": "2.14.0+cu130",
+    "transformers": "5.22.2"
+  },
+  "tasks": [
+    "012446b3-ee30-480b-86ec-3a3cdeaba9dc",
+    "0343d8d9-87ca-4bfa-b065-547b3aa9572d",
+    "14d50319-3f81-4aa6-8ee8-d1b66e4d5d64",
+    "1a53fb39-4d08-4722-addd-f04b0025ef81",
+    "1c2baca4-8c20-4e04-b6f6-90db4f565a72",
+    "24bbf21c-e433-46d6-8a3b-896b0015c0e5",
+    "2e78c6c2-d807-4d7a-8099-70b04d367d57",
+    "2f14b18e-9ddc-4bc8-b8eb-21658a7e7192",
+    "2fc80069-bdba-4064-82d0-1123a85f2651",
+    "380d2539-703d-4e2c-b3c0-b608b34733db",
+    "3c10b271-ae24-4289-9504-e36ab8565243",
+    "4ce1633f-0f30-4bfc-a06c-2c7da8a920dc",
+    "4ff37796-bb8a-4bcf-9202-ecf1f1811f7f",
+    "5099fc8a-f0cd-488e-b7ab-5858a0c672e0",
+    "513f4cef-feaa-45be-818d-75c876830af0",
+    "620185b2-3fe5-4692-b3e7-39e3beacd5c7",
+    "640e0425-bceb-45ff-ba4d-dbc5b62e31d5",
+    "68c320f1-cf4e-416d-b375-c6ffe37ed145",
+    "73782df1-0d1a-4ffb-a718-60110e25a3f3",
+    "7ac28815-ae2a-4eef-afed-d75ec2d11b2b",
+    "7b99ca15-508d-4a80-8138-bcb93b909f5f",
+    "7eecbe7f-58d9-4b2f-b1ec-27e31562ea77",
+    "81b23d7b-e0e9-47f5-92f1-a4fc7ac077fe",
+    "81b4816a-9107-4951-ae3a-6587f28b49e8",
+    "82094208-02a3-46de-a55f-4c48924cb16c",
+    "8dcf6423-262a-439b-9ee7-279a920468fa",
+    "91695df8-f256-47c9-8c37-06e8d0fc758f",
+    "961e4feb-2b5b-4372-a5db-c7d3222aac21",
+    "9ba4e237-43dc-4c22-b334-0ebea2afb326",
+    "9c14e1b7-2015-434a-a8a1-b1e782d0a2e2",
+    "a29533ef-86ae-42fd-a7d2-a6a62ffe689d",
+    "a4a06039-add9-4726-8bfc-a4831b467576",
+    "a52fcf7a-50aa-4256-8796-654b3dc3adac",
+    "afcc3ff5-c043-4787-8608-cb21dab9dc42",
+    "b11eded9-34ab-4340-91a9-948de79057b9",
+    "b4aeab35-a6d9-4524-a1df-337432ff2800",
+    "b59b1997-884f-42f0-b083-fc93d6ce64fe",
+    "bf866e4d-2307-4d30-aebe-8265b5654498",
+    "c094948f-afc6-415c-968a-9e105e2db118",
+    "c1b8361d-8be0-4eee-94f5-be115a4da8fc",
+    "c4380ce9-af36-4025-936d-354bf768c8b9",
+    "c86ddda7-8d34-4029-ae11-d8229d5e1d9a",
+    "ca83e6a2-8217-4e49-a102-2ed62d125a89",
+    "d075a906-d264-4e45-8158-ec6b539e8f8b",
+    "dd8a2207-a5b0-4116-a63d-b62835d68b4e",
+    "e1b0fb9c-fa7a-4fa1-8107-8e4b5320f6f2",
+    "e3f2ad4a-65bd-4393-94ac-3140c91d4a07",
+    "e6f6e6c8-f1e6-42bb-a3af-696ed8de571b",
+    "eb1e79b0-f94d-4568-bd32-072e84d82a7e",
+    "f2b311ad-246c-4464-beb6-9178cfffb50b"
+  ],
+  "baseline": "fastv",
+  "drop_ratio": 0.75
+}

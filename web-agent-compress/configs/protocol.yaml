@@ -1,0 +1,73 @@
+# 모든 베이스라인과 벤치마크에 공통으로 적용되는 평가 규칙.
+
+cache_layout: "[protected 접두: 시스템 + 목표] [기억: 과거 관찰·생각·액션] [현재 관찰] [생성]"
+
+budget:
+  memory_tokens: 6144                 # "6K" = 6144로 고정
+  sweep: [2048, 4096, 6144, 8192, 16384, full]
+  applies_to: memory                  # 예산은 기억 구역에만. protected 접두, 현재 관찰, 생성 토큰은 제외
+  protected_prefix: [system, goal]    # 모든 KV 방법에서 eviction 대상 아님
+  current_obs_tokens: null            # 입력 축소 실험에서만 설정(B_obs)
+  report_ratio: true                  # GUI-KV류 비교용으로 memory_tokens / full_context 기억 길이 비율도 기록
+
+eviction:
+  timing: step_boundary               # 새 관찰 수신 후, 새 관찰 prefill 전
+  assert_budget: true                 # 스텝마다 기억 길이 <= 예산을 검사하고 위반 시 실패 처리
+
+positions:
+  policy: keep_original               # 베이스라인은 원래 위치 유지 (AgentKV와 같은 방식)
+  explicit_position_ids: true         # HF에서 attention mask 누적합으로 위치가 다시 계산되는 것을 막는다
+
+decoding:
+  temperature: 0.0
+  max_new_tokens: 1024
+  stop_on_action: true
+
+stats:
+  runs_main: 3                        # 메인 표 설정은 3회 반복
+  success_rate_error: standard_error
+  bootstrap: {type: paired, unit: episode, resamples: 10000, ci: 0.95}
+  retention_vs_full: true             # full_context가 성공한 episode 중 여전히 성공한 비율
+
+latency:
+  same_backend_only: true             # vllm과 hf_stateful 수치를 한 비교에 섞지 않는다
+  include_compression_cost: true      # 관찰 축소, retriever 호출, eviction 점수 계산 시간 포함
+  warmup_steps: 3                     # 각 run의 첫 3스텝은 지연 통계에서 제외
+  sync_cuda: true                     # 시간 측정 전후 torch.cuda.synchronize()
+
+logging:
+  dir: results/{benchmark}/{baseline}/{model}/run{run_idx}
+  step_jsonl:
+    ids: [episode_id, benchmark, task_id, seed, baseline, model, run_idx, step]
+    mode: [mode]                      # full | last_k | masked | evicted | na (ours 이후 delta | keyframe)
+    tokens:
+      - tok_protected
+      - tok_memory
+      - tok_current_text
+      - tok_current_visual
+      - tok_generated
+      - tok_prompt_total
+    cache:
+      - cache_len_before
+      - cache_len_after
+      - evicted_tokens
+      - dropped_observations          # overflow로 버린 관찰 수
+    time_ms:
+      - ttft_ms
+      - prefill_ms
+      - decode_ms
+      - encoder_ms                    # vision encoder
+      - compression_ms
+      - env_ms
+      - step_total_ms
+    compute:
+      - prefill_flops_est
+      - decode_flops_est
+      - peak_gpu_mem_mb
+    action: [action, action_valid, error]
+    snapshot: [obs_snapshot_path]     # 리플레이용 관찰 저장 경로
+  episode_json: [episode_id, success, reward, n_steps, truncated, total_prompt_tokens, wall_time_s]
+
+hardware:
+  record: [gpu_model, n_gpus, driver, cuda, torch, transformers, vllm, browsergym, agentlab]
+  default_gpu: "A100 또는 H100 80GB"

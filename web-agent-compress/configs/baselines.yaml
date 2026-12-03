@@ -1,0 +1,249 @@
+# 베이스라인 정의. priority는 본 실행에 넣을 중요도다. 구현 순서는 docs/TASKS.md를 따른다.
+# 공통 규칙은 configs/protocol.yaml을 따른다. 여기의 값은 그 위에 덮어쓰는 것만 적는다.
+#
+# 필드 설명
+#   group     : reference | context | kv | input | combo | ablation (ablation은 제안 방법의 스크린샷 패치 제거 분석용)
+#   backend   : vllm (OpenAI 호환 서버, prefix caching) | hf_stateful (세션별 KV 캐시 소유)
+#   history   : 과거 관찰을 어떻게 프롬프트에 넣는가
+#   kv        : KV 캐시 eviction 정책 (hf_stateful 전용)
+#   input     : 현재 관찰 축소 정책
+#   sweep     : 같은 베이스라인의 변형. 결과 id는 <baseline>@<key>=<value>
+
+defaults:
+  model: qwen3vl_8b
+  history: {past_observations: none, actions: all, thoughts: all}
+  kv: {method: none}
+  input: {method: none}
+
+baselines:
+
+  # ---------- reference: 상한과 일반 설정 ----------
+
+  full_context:
+    group: reference
+    priority: 1
+    backend: hf_stateful
+    history: {past_observations: all, actions: all, thoughts: all}
+    overflow: drop_oldest_observation      # models.yaml max_context 초과 시. 버린 횟수를 로그에 기록
+    purpose: "상한. 기억 예산 비율(6144 / full 길이) 계산의 분모"
+
+  generic_current:
+    group: reference
+    priority: 1
+    backend: vllm
+    history: {past_observations: none, actions: all, thoughts: all}
+    purpose: "일반적인 웹 에이전트 설정. AgentLab GenericAgent 기본(현재 관찰 + 액션·생각 기록)에 해당"
+
+  # ---------- context: 프롬프트 수준의 단순 방법 ----------
+
+  last_k:
+    group: context
+    priority: 2
+    backend: vllm
+    history: {past_observations: last_k, actions: all, thoughts: all}
+    sweep: {k: [1, 2, 4]}
+
+  obs_masking:
+    group: context
+    priority: 2
+    backend: vllm
+    history:
+      past_observations: placeholder_except_last_m
+      placeholder: "[observation omitted]"
+      actions: all
+      thoughts: all
+    sweep: {m: [1, 2]}
+    ref: "Lindenbauer et al. 2025, The Complexity Trap (rolling window observation masking)"
+
+  resend_prefix_cache:
+    group: context
+    priority: 3
+    backend: vllm
+    history: {same_as: full_context}
+    serving: {enable_prefix_caching: true}
+    purpose: "실서비스 기준 TTFT 측정용. 정확도는 full_context와 같아야 하며, 다르면 버그로 본다"
+
+  # ---------- kv: 같은 기억 예산의 KV eviction ----------
+
+  streamingllm_6k:
+    group: kv
+    priority: 2
+    backend: hf_stateful
+    history: {same_as: full_context}
+    kv:
+      method: streamingllm
+      sink: protected_prefix               # 시퀀스 맨 앞의 시스템·목표가 attention sink 역할. 추가 sink 없음
+      memory_policy: recent_window         # 기억 구역에는 가장 최근 토큰만 예산만큼 남긴다
+      budget: protocol.budget.memory_tokens
+    sweep: {budget: protocol.budget.sweep}
+
+  snapkv_6k:
+    group: kv
+    priority: 2
+    backend: hf_stateful
+    history: {same_as: full_context}
+    kv:
+      method: snapkv
+      observation_window: 32               # 최근 query 토큰 수
+      pooling_kernel: 7
+      per_head: true
+      budget: protocol.budget.memory_tokens
+    sweep: {budget: protocol.budget.sweep}
+    impl_note: "kvpress SnapKVPress의 점수 로직 재사용. 턴 간 유지 루프와 스텝 경계 eviction은 직접 구현"
+
+  rkv_6k:
+    group: kv
+    priority: optional
+    backend: hf_stateful
+    history: {same_as: full_context}
+    kv: {method: rkv, budget: protocol.budget.memory_tokens}
+    ref: "Cai et al. 2025 R-KV. AgentKV 논문의 비교 기준"
+
+  agentkv_6k:
+    group: kv
+    priority: optional
+    backend: hf_stateful
+    history: {same_as: full_context}
+    kv: {method: agentkv, representative_queries: 32, budget: protocol.budget.memory_tokens}
+    code: "https://github.com/LiuTaowen-Tony/agentkv"
+    note: "think/act/tool 단계 구분이 웹 에이전트 프롬프트에 맞는지 확인 후 사용"
+
+  guikv_6k:
+    group: kv
+    priority: optional
+    backend: hf_stateful
+    history: {same_as: full_context}
+    kv: {method: guikv, budget: protocol.budget.memory_tokens}
+    note: "코드 공개 여부 확인 필요. 원 논문은 스크린샷 KV만 다룸"
+
+  # ---------- input: 현재 관찰 축소 ----------
+
+  axtree_only:
+    group: input
+    priority: 2
+    backend: vllm
+    input: {method: channel, channels: [axtree]}
+
+  screenshot_only:
+    group: input
+    priority: 2
+    backend: vllm
+    input: {method: channel, channels: [screenshot]}
+    observation_override: {som: true}      # bid 액션을 하려면 스크린샷에 bid 표시가 필요
+    note: "som 오버레이가 들어가므로 다른 방법과 시각 토큰 내용이 다르다. 표에 명시"
+
+  focusagent:
+    group: input
+    priority: 3
+    backend: vllm
+    input:
+      method: focusagent
+      retriever_model: qwen3vl_8b          # 원 논문은 GPT-4.1-mini. 오픈 모델로 재현
+      prompt_strategy: soft                # 원 논문 최선 설정
+      retriever_history: false             # 원 논문 최선 설정: retriever에는 기록을 주지 않음
+      pruned_line_format: full_pruning     # 원 논문 기본. 제거한 줄 수를 placeholder로 표시
+    latency_note: "retriever 호출 시간을 스텝 지연에 포함"
+    code: "AgentLab 저장소 (위치는 CLAUDE.md '확인이 필요한 것' 참고)"
+
+  fastv:
+    group: input
+    priority: 3
+    backend: hf_stateful
+    input:
+      method: fastv
+      target: current_screenshot_tokens
+      prune_layer: 2
+    sweep: {keep_ratio: [0.25, 0.5, 0.75]}
+    note: "GUIPruner 비교에서 쓰인 표준 시각 토큰 베이스라인. Qwen3-VL DeepStack 주입 층과의 순서 확인"
+
+  # ---------- combo: 기존 기법 단순 조합 ----------
+
+  focus_snapkv:
+    group: combo
+    priority: 3
+    backend: hf_stateful
+    compose: [focusagent, snapkv_6k]
+    purpose: "입력 축소 + KV eviction을 따로 붙인 조합. 통합 정책(ours)이 이것보다 나아야 한다"
+
+  # ---------- ablation: 스크린샷 패치 제거 판정·단계 (docs/TASKS.md T13) ----------
+  # 판정 규칙은 configs/input_routing.yaml screenshot을 따른다. 공통: hf_stateful, DOM 쪽 입력은 그대로 두고
+  # 스크린샷 패치만 바꾼다. DeepStack 특징은 같은 인덱스로 제거, 남은 토큰은 원래 M-RoPE 위치 유지.
+  # sweep drop_ratio: 판정 패치 중 실제로 제거하는 비율. dedup_random·dedup_synergy_first는
+  # 같은 스텝의 dedup_overlap 실제 제거 수에 맞춘다(match_count_to).
+
+  dedup_overlap:
+    group: ablation
+    priority: optional
+    backend: hf_stateful
+    input:
+      method: patch_drop
+      selection: overlap_rule          # 제안 판정(input_routing.yaml screenshot.drop_patch_if_all)으로 제거
+      stage: embedding
+    sweep: {drop_ratio: [0.25, 0.5, 0.75]}
+
+  dedup_random:
+    group: ablation
+    priority: optional
+    backend: hf_stateful
+    input:
+      method: patch_drop
+      selection: random                # 같은 개수를 무작위 제거
+      match_count_to: dedup_overlap
+      stage: embedding
+    sweep: {drop_ratio: [0.25, 0.5, 0.75]}
+
+  dedup_synergy_first:
+    group: ablation
+    priority: optional
+    backend: hf_stateful
+    input:
+      method: patch_drop
+      selection: visual_only_first     # 같은 개수를 시각 전용 패치부터 제거 (반대 조건)
+      match_count_to: dedup_overlap
+      stage: embedding
+    sweep: {drop_ratio: [0.25, 0.5, 0.75]}
+
+  drop_stage_layer2:
+    group: ablation
+    priority: optional
+    backend: hf_stateful
+    input:
+      method: patch_drop
+      selection: overlap_rule          # dedup_overlap과 같은 마스크
+      stage: llm_layer
+      layer: 2                         # LLM 2번째 층에서 적용
+    sweep: {drop_ratio: [0.25, 0.5, 0.75]}
+
+  drop_stage_layer4:
+    group: ablation
+    priority: optional
+    backend: hf_stateful
+    input:
+      method: patch_drop
+      selection: overlap_rule
+      stage: llm_layer
+      layer: 4                         # LLM 4번째 층에서 적용
+    sweep: {drop_ratio: [0.25, 0.5, 0.75]}
+    note: "층 번호의 0/1-기준과 DeepStack 주입 층과의 순서는 T13에서 소스로 확인해 기록"
+    # [확인, transformers 5.22.2 modeling_qwen3_vl.py] 층 번호는 0-기준 decoder layer index이고, layer L이면 0..L-1층은
+    # 전체 시퀀스로 돈다. DeepStack 특징(vision 8·16·24층)은 decoder 0·1·2층 출력에 더해진다.
+    # → layer2: deepstack[0],[1]은 전체 토큰에, deepstack[2]는 남은 토큰에 주입. layer4: 주입이 모두 끝난 뒤 제거.
+
+  guipruner_ssp_like:
+    group: ablation
+    priority: optional
+    backend: hf_stateful
+    input:
+      method: patch_drop
+      selection: background_grid       # 평탄한 배경 토큰부터 제거하되 남는 배경이 격자 모양으로 고르게 남도록 선택
+      match_count_to: dedup_overlap
+      stage: embedding
+    sweep: {drop_ratio: [0.25, 0.5, 0.75]}
+    ref: "Xu et al. 2026 GUIPruner (arXiv 2602.23235) SSP 모듈을 논문 설명으로 단순 재구현. 공식 코드 미확인(2026-12-02 검색)"
+
+# 본 실행 우선순위. 시간이 부족하면 optional, 3, 2 순으로 뺀다. 1은 빼지 않는다
+priority_plan:
+  1: [full_context, generic_current]
+  2: [last_k, obs_masking, streamingllm_6k, snapkv_6k, axtree_only, screenshot_only]
+  3: [resend_prefix_cache, focusagent, fastv, focus_snapkv]
+  optional: [rkv_6k, agentkv_6k, guikv_6k, dedup_overlap, dedup_random, dedup_synergy_first, drop_stage_layer2, drop_stage_layer4, guipruner_ssp_like]

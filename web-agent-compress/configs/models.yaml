@@ -1,0 +1,42 @@
+# 모델 정의. 실행 코드는 여기의 id로만 모델을 참조한다.
+
+models:
+
+  qwen3vl_8b:
+    hf_id: Qwen/Qwen3-VL-8B-Instruct
+    role: main                       # KV 실험 포함 메인 모델
+    attention: dense                 # 표준 attention. 모든 층에 토큰 단위 eviction 가능
+    dtype: bfloat16
+    attn_impl: flash_attention_2
+    max_context: 131072              # 실험 상한. 초과 시 full_context는 가장 오래된 관찰부터 버리고 로그에 기록
+    vision:
+      deepstack: true                # 시각 토큰을 뺄 때 DeepStack 특징도 같은 인덱스로 빼야 함
+      tokens_per_screenshot: TODO    # processor로 1280x720 한 장의 실제 시각 토큰 수를 재서 기록
+    serving: [vllm, hf_stateful]
+
+  qwen3vl_32b:
+    hf_id: Qwen/Qwen3-VL-32B-Instruct
+    role: scale_check                # 파일럿에서 8B 성공률이 너무 낮으면 메인으로 승격
+    attention: dense
+    dtype: bfloat16
+    attn_impl: flash_attention_2
+    max_context: 131072
+    vision:
+      deepstack: true
+      tokens_per_screenshot: TODO
+    serving: [vllm, hf_stateful]
+    gpu_note: "bf16 가중치만 약 65GB. 80GB 한 장으로는 KV 여유가 거의 없으니 2장 권장"
+
+  qwen35_9b:
+    hf_id: Qwen/Qwen3.5-9B
+    role: input_compression_only     # 입력 축소가 아키텍처와 무관함을 보이는 보조 실험
+    attention: hybrid                # Gated DeltaNet linear attention + 일부 full attention
+    dtype: bfloat16
+    serving: [vllm]
+    restriction: "토큰 단위 KV eviction 베이스라인(kv 그룹)에 쓰지 않는다. linear attention 층은 토큰별 KV가 없다"
+
+pilot_gate:
+  # T2에서 사용. 기준은 사용자가 바꿀 수 있다
+  benchmark: workarena_l1_pilot
+  baseline: generic_current
+  rule: "qwen3vl_8b 성공률이 0.20 미만이면 qwen3vl_32b를 메인으로 올린다"
