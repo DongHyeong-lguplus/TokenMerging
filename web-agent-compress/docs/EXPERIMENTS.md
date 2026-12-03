@@ -91,7 +91,19 @@
 | focus_dom | ServiceNow/AgentLab PR #302 (imenelydiaker/AgentLab @9873a71) | line retriever 기본 설정(스크린샷·기록·예시 없음)으로 번호 붙인 viewport DOM에서 줄 범위 선택 → 나머지는 `... pruned N lines ...` | AXTree 대신 viewport DOM 줄. 파싱 실패 시 원 코드처럼 전체 유지. 생성 상한 1024 |
 | lcow_selfctx_dom | dgjun32/lcow_iclr2025 @9190caa | `format_rephrase_prompt`로 reasoning + extraction 생성 → extraction이 DOM을 대체 | 학습된 contextualizer(Phi-3 SFT) 체크포인트가 공개되지 않아 같은 LLM이 스스로 contextualize(저장소의 selfctx 경로). 생성 상한 1024 |
 
-- 결과: `results/tables/mm_mind2web_dev_vpdom_agents.md` (실행 끝난 뒤 갱신)
+- 결과 (`results/tables/mm_mind2web_dev_vpdom_agents.md`, 402 step, 기준 402/402 재현, Step SR은 step 평균, Δ는 task paired bootstrap 95% CI):
+
+| 조건 | Step SR | Δ vs ref | LLM 호출 | 모든 호출 입력 토큰 | step ms |
+|---|---|---|---|---|---|
+| generic_current (기준) | 61.9 | - | 1.0 | 3092 | 593 |
+| random_cand20 | 28.6 | −33.8 [−42.3, −25.3] | 1.0 | 2536 | 528 |
+| mindact_rank20 | 63.9 | +1.5 [−2.9, +5.9] | 1.0 | 2541 | 739 |
+| mindact_mc | 42.3 | −16.9 [−23.6, −10.2] | 11.3 | 22710 | 4259 |
+| seeact_choice | 37.6 | −22.9 [−29.7, −16.1] | 2.1 | 4040 | 7214 |
+| focus_dom | 61.2 | −1.1 [−2.9, +0.5] | 2.0 | 4575 | 13032 |
+| lcow_selfctx_dom | 58.2 | −5.0 [−9.7, −0.2] | 2.0 | 3989 | 10029 |
+
+- 요약: MindAct ranker(recall@20 99.7%)로 후보를 20개로 줄이면 기준과 차이가 없다(+1.5, 유의하지 않음). 방법 자체가 답을 내는 mindact_mc와 seeact_choice는 크게 떨어진다. FocusAgent는 답 파싱 성공이 40.3%뿐이어서 대부분 전체 DOM으로 돌아가고, 기준과 비슷하지만 step이 13 s다. LCoW self-contextualization은 유의하게 떨어진다(정답 bid가 extraction에 남는 비율 62.4%). 우리 dom_markup_emb는 focus_dom보다 +2.9 [+0.3, +5.6], lcow보다 +6.7 [+1.2, +12.6] 높고, 호출은 1회, 580 ms다.
 
 ## 4. 알려진 한계
 - 학습 없음. 일부 임계값(중복 판정 등)은 같은 dev_subset에서 정했으므로 test_website 등 다른 split에서 다시 확인해야 한다.
