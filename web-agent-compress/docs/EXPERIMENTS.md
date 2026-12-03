@@ -37,7 +37,8 @@
 | `..._vpdom_interleave` | 이미지 패치를 DOM 줄 사이에 끼워 넣기(임베딩 단 vs 입력 crop) | `m2w_interleave.py` / `interleave_aggregate.py` | `..._interleave.md` |
 | `..._vpdom_inner` | DOM 내부 토큰 제거(markup, FastV, FlashVID), 이미지 FlashVID | `m2w_inner.py` / `inner_aggregate.py` | `..._inner.md` |
 | `..._vpdom_merge` | DOM 토큰 병합(DPC-kNN 군집 vs 줄 단위) | `m2w_merge.py` / `merge_aggregate.py` | `..._merge.md` |
-| `..._vpdom_p4w` | Prune4Web(학습 없는 zero-shot 재현) | `m2w_prune4web.py` / `p4w_aggregate.py` | `..._p4w.md` |
+| `..._vpdom_p4w` | Prune4Web(학습 없는 zero-shot 재현) — **구현만, 미실행** | `m2w_prune4web.py` / `p4w_aggregate.py` | - |
+| `..._vpdom_agents` | 공개 웹 에이전트(MindAct, SeeAct, FocusAgent, LCoW) 같은 세팅 비교 | `m2w_agents.py` / `agents_aggregate.py` | `..._agents.md` |
 
 ## 3. 실험별 조건과 주요 결과 (Step SR step 평균, Δ = task 평균 차이 [95% CI])
 
@@ -67,15 +68,30 @@
 - 대상: 3.5와 같은 DOM 제거 대상. 병합된 토큰 = 그룹 평균, 한 멤버의 원래 위치(position id)에 둔다.
 - dpc: 대상 전체를 DPC-kNN 군집화(k = 남길 개수), 평균을 군집 중심 토큰에. line: DOM 줄마다 연속 조각 round(k·n)개로 나눠 평균을 조각의 마지막 토큰에.
 - 단계: L0 = 입력 임베딩, L2 = 2층 직전 hidden state. 비율 k ∈ {25%, 50%}. markup_line_L2_k25 = markup 제거 후 줄 단위 병합.
-- 결과: (실행 후 `results/tables/mm_mind2web_dev_vpdom_merge.md`에 기록)
+- 결과: dpc L0/L2 25% 59.7/60.2 (−2.5/−1.4), dpc L2 50% 60.2 (−2.0), line L0/L2 25% 60.0/60.4 (−2.2/−2.0), line L2 50% 60.4 (−1.3), markup_line_L2_k25 60.4 (−1.5). 모두 CI가 0을 포함. 같은 25%에서 FastV·무작위 삭제보다 약간 높고(유의하지 않음) FlashVID와 비슷, dom_markup_emb(62.9)보다는 유의하게 낮음(−3.2 ~ −3.8). 프롬프트 3092 → 2682~2824토큰, step 561~624 ms
 
-### 3.7 Prune4Web 재현 (`_p4w`)
+### 3.7 Prune4Web 재현 (`_p4w`) — 구현·단위 테스트만, 실행하지 않음
 - 논문: Zhang et al., "Prune4Web: DOM Tree Pruning Programming for Web Agent", AAAI 2026 (arXiv 2511.21398). 공식 코드 미공개 → arXiv TeX 원본의 Algorithm 1과 부록 zero-shot 프롬프트(Table 10 planner, Table 12 filter)로 재구현(`src/wac/input/prune4web.py`).
 - 흐름(같은 Qwen3-VL-8B가 세 역할, 학습 없음): planner(스크린샷+task+이전 액션 → JSON 하위 작업) → filter(planner 출력 → `keyword_weights`) → 고정 점수 함수 → top-N(논문 기본 20).
 - 점수: `W[k] × α(매치) × β(속성)`, 매치 exact > phrase > word > fuzzy(rapidfuzz), 소문자 + Porter stemming. 논문에 상수가 없어 **α = 1.0/0.8/0.6/0.4, β = 1.0/0.7/0.3, θ = 0.8을 우리가 정했다**. 논문의 추가 보너스(최고 가중치 키워드·text_content 매치)는 값이 없어 뺐다.
 - 조건: generic_current, p4w_cand20(후보 50 → 20), p4w_cand20_dom20(+viewport DOM도 점수 상위 20줄), p4w_full(+planner 하위 작업을 grounding 프롬프트에 넣음, 논문 grounder 입력에 가장 가까움), random_cand20(무작위 20개 대조).
 - planner·filter 생성 시간은 축소 비용(`compression_ms`)으로 step 지연에 넣는다. step별 planner/filter 출력, 키워드, 후보 점수, 정답 recall@20은 `results/mm_mind2web_dev_vpdom_p4w/p4w_aux.jsonl`.
-- 결과: (실행 후 `results/tables/mm_mind2web_dev_vpdom_p4w.md`에 기록)
+- 상태: 공식 코드가 없어 사용자 요청으로 공식 코드가 있는 방법(3.8)으로 대체. 필요하면 `IMAGE=web-agent-compress-hf:0.2 ... scripts/m2w_prune4web.py`로 바로 돌릴 수 있다
+
+### 3.8 공개 웹 에이전트 파이프라인 비교 (`_agents`)
+- 모든 LLM 호출은 같은 Qwen3-VL-8B, temperature 0, 같은 후보 50개·crop·viewport DOM. 학습 없음. 이미지 `:0.2`.
+- 각 방법의 프롬프트는 저장소에서 그대로 가져왔다(`src/wac/input/web_agents.py`, Mind2Web `dom_utils.py`와 3-shot 프롬프트는 `src/wac/vendor/`에 MIT 라이선스와 함께 복사).
+
+| 조건 | 출처 (커밋) | 무엇을 하나 | 우리 세팅에 맞춘 부분 |
+|---|---|---|---|
+| random_cand20 | - | 후보 50개 중 무작위 20개 | 대조군 |
+| mindact_rank20 | OSU-NLP-Group/Mind2Web @33bd95c, ranker `osunlp/MindAct_CandidateGeneration_deberta-v3-base` @92d3ddcb | 원 코드의 후보 표현(`format_candidate`)과 질의(`task is: … Previous actions: …`)로 DeBERTa cross-encoder 점수 → 상위 20개만 grounding | 원래는 페이지 전체 후보에서 top-50을 뽑지만, 여기서는 같은 50개 안에서 20개로 줄임. HF 토크나이저가 protobuf 충돌로 안 떠서 sentencepiece로 같은 id를 만듦 |
+| mindact_mc | 같은 저장소 `action_prediction` | 3-shot 프롬프트(`llm_prompt.json`), 정제 HTML 문맥(`format_input_multichoice`), 5개 + "None of the above"씩 토너먼트(`evaluate_dataset_llm`), max_new_tokens 50 | 스크린샷 없음(원래 텍스트 전용). 후보는 같은 50개 |
+| seeact_choice | OSU-NLP-Group/SeeAct @2434627 | 1턴: 스크린샷 보고 다음 행동 서술, 2턴: y 위치 순 16/16/17 묶음 다지선다(+None) | 원래는 묶음마다 스크린샷을 그 묶음 주변으로 crop하지만 같은 1280×720 crop을 씀. 첫 번째 None이 아닌 묶음의 답을 채택 |
+| focus_dom | ServiceNow/AgentLab PR #302 (imenelydiaker/AgentLab @9873a71) | line retriever 기본 설정(스크린샷·기록·예시 없음)으로 번호 붙인 viewport DOM에서 줄 범위 선택 → 나머지는 `... pruned N lines ...` | AXTree 대신 viewport DOM 줄. 파싱 실패 시 원 코드처럼 전체 유지. 생성 상한 1024 |
+| lcow_selfctx_dom | dgjun32/lcow_iclr2025 @9190caa | `format_rephrase_prompt`로 reasoning + extraction 생성 → extraction이 DOM을 대체 | 학습된 contextualizer(Phi-3 SFT) 체크포인트가 공개되지 않아 같은 LLM이 스스로 contextualize(저장소의 selfctx 경로). 생성 상한 1024 |
+
+- 결과: `results/tables/mm_mind2web_dev_vpdom_agents.md` (실행 끝난 뒤 갱신)
 
 ## 4. 알려진 한계
 - 학습 없음. 일부 임계값(중복 판정 등)은 같은 dev_subset에서 정했으므로 test_website 등 다른 split에서 다시 확인해야 한다.
